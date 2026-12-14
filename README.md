@@ -1,8 +1,33 @@
 # GehaltAT 2026
 
+![Rechtsstand Österreich 2026](https://img.shields.io/badge/Rechtsstand-%C3%96sterreich%202026-c8102e?style=flat)
+![Plattformen Windows macOS Linux](https://img.shields.io/badge/Plattformen-Windows%20%7C%20macOS%20%7C%20Linux-2ea44f?style=flat)
+![100% Offline](https://img.shields.io/badge/Betrieb-100%25%20Offline-0a84ff?style=flat)
+[![Lizenz GPL-3.0](https://img.shields.io/badge/Lizenz-GPL--3.0-blue?style=flat)](LICENSE)
+<br>
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=flat&logo=fastapi&logoColor=white)
+![Pydantic v2](https://img.shields.io/badge/Pydantic-v2-e92063?style=flat&logo=pydantic&logoColor=white)
+![ReportLab](https://img.shields.io/badge/PDF-ReportLab-444444?style=flat)
+![Web UI](https://img.shields.io/badge/Web%20UI-HTML%20%2F%20CSS%20%2F%20JS%20%2B%20SVG-f7df1e?style=flat)
+![Swift 6 macOS Wrapper](https://img.shields.io/badge/Swift%206-macOS%20Wrapper%20(optional)-f05138?style=flat&logo=swift&logoColor=white)
+
 Österreichischer Gehalts-, Endabrechnungs- & Gehaltszettel-Rechner für das Arbeits-, Sozialversicherungs- und Steuerrecht **2026**.
 
 GehaltAT basiert vollständig auf **Python** (Berechnungskern, FastAPI-Backend, 100 % offlinefähige Web-UI, ReportLab DIN-A4 PDF-Export, JSON-Export & CLI) und läuft dadurch **unter Windows, macOS und Linux** – ganz ohne Swift. Für macOS gibt es zusätzlich einen schlanken nativen **Swift-WKWebView-Wrapper (`GehaltAT.app`)**.
+
+---
+
+## Tech Stack
+
+| Schicht | Technologie | Zweck |
+|---|---|---|
+| **Berechnungskern & Modelle** | Python 3.11+, Pydantic v2 (`decimal.ROUND_HALF_UP`) | ASVG, EStG (§ 33, § 67, § 68, § 26, § 3/124), Kündigung & UEL |
+| **Backend & API** | FastAPI, Uvicorn | Lokale REST-API (`/api/calculate`, `/api/export-json`, `/api/payslip/pdf`) |
+| **Web-UI (100 % Offline)** | Vanilla HTML / CSS / JS + Inline-SVG | Reaktive Oberfläche (Light/Dark Mode, Donut- & Jahreschart, keine CDNs) |
+| **PDF & CLI** | ReportLab, `gehalt_at.cli` | DIN-A4 Gehaltszettel-PDF & Headless-Terminalausgabe (Text / JSON / PDF) |
+| **macOS Desktop-Wrapper** | Swift 6 (`AppKit` + `WebKit` / `WKWebView`, optional) | Eigenständiges `.app`-Bundle mit nativem Speichern-Dialog, Vorschau & Clipboard |
+| **Tests** | Pytest, FastAPI `TestClient` (`httpx`) | Berechnungs-, Paritäts-, API-, PDF- & CLI-Tests (`27` Tests) |
 
 ---
 
