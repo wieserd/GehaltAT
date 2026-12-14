@@ -1,0 +1,8 @@
+# GitHub Linguist language detection overrides for GehaltAT
+gehalt_at/** linguist-documentation=false linguist-vendored=false linguist-detectable=true
+Sources/** linguist-documentation=false linguist-vendored=false linguist-detectable=true
+Package.swift linguist-documentation=false linguist-vendored=false linguist-detectable=true
+tests/** linguist-documentation=false linguist-vendored=false linguist-detectable=true
+scripts/** linguist-documentation=false linguist-vendored=false linguist-detectable=true
+README.md linguist-documentation=true
+README/** linguist-documentation=true
