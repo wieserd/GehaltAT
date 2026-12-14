@@ -54,7 +54,8 @@ GehaltAT/
 │       └── GehaltATApp.swift        # Nativer macOS WKWebView-Wrapper (~370 Zeilen Swift)
 ├── scripts/
 │   ├── build_app_bundle.sh          # Baut `.build/GehaltAT.app` inkl. `gehalt_at/`-Bundle
-│   └── run_web.sh                   # Startet lokale Web-App im Browser (Port 8765)
+│   ├── run_web.bat                  # Startet lokale Web-App unter Windows (Doppelklick/CMD)
+│   └── run_web.sh                   # Startet lokale Web-App unter macOS/Linux (Port 8765)
 └── tests/
     ├── test_payroll.py              # Berechnungs-, Sonderzahlungs-, Kündigungs- & L16-Tests
     ├── test_api_and_pdf.py          # FastAPI-Endpunkt- & ReportLab-PDF-Tests

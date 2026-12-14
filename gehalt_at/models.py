@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from enum import Enum
 from uuid import uuid4
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from gehalt_at.tax_year_parameters import TaxYearParameters
 
-VIENNA_TZ = ZoneInfo("Europe/Vienna")
+try:
+    VIENNA_TZ: ZoneInfo | timezone = ZoneInfo("Europe/Vienna")
+except ZoneInfoNotFoundError:
+    VIENNA_TZ = timezone(timedelta(hours=1))
 
 
 def _parse_date_value(v: date | datetime | str) -> date:

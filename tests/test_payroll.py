@@ -638,3 +638,14 @@ def test_edge_cases_rounding_leap_vacation_and_invalid_dates():
     assert bad_term.is_valid_date_range is False
     assert bad_term.endabrechnung_netto == 0.0
     assert len(bad_term.hinweise) == 1
+
+
+def test_termination_input_date_parsing():
+    # Supports DD.MM.YYYY, YYYY-MM-DD, and ISO-8601 UTC/offset datetimes (converted to Vienna date)
+    parsed_at = TerminationInput(eintrittsdatum="01.01.2025", stichtag="2026-06-30T22:30:00Z")
+    assert parsed_at.eintrittsdatum == date(2025, 1, 1)
+    assert parsed_at.stichtag == date(2026, 7, 1)
+
+    parsed_iso = TerminationInput(eintrittsdatum="2025-03-15", stichtag="2026-10-31T00:00:00+01:00")
+    assert parsed_iso.eintrittsdatum == date(2025, 3, 15)
+    assert parsed_iso.stichtag == date(2026, 10, 31)
