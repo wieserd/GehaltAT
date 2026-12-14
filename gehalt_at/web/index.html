@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GehaltAT 2026 – Österreichischer Gehaltsrechner</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="app-badge">AT 2026</div>
+        <h1>GehaltAT 2026</h1>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Sektionen">
+        <button class="nav-item active" data-section="uebersicht">
+          <span class="nav-icon" aria-hidden="true">€</span>
+          <span>Übersicht (Brutto-Netto)</span>
+        </button>
+        <button class="nav-item" data-section="sonderzahlungen">
+          <span class="nav-icon" aria-hidden="true">★</span>
+          <span>13. &amp; 14. Gehalt</span>
+        </button>
+        <button class="nav-item" data-section="kuendigung">
+          <span class="nav-icon" aria-hidden="true">⏱</span>
+          <span>Kündigung &amp; Stichtag</span>
+        </button>
+        <button class="nav-item" data-section="gehaltszettel">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>Gehaltszettel (PDF)</span>
+        </button>
+        <button class="nav-item" data-section="jahresverlauf">
+          <span class="nav-icon" aria-hidden="true">▊</span>
+          <span>Jahresverlauf &amp; Tarif 2026</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-summary" id="sidebarSummary">
+        <div class="summary-caption">Resultierendes Brutto (lfd.)</div>
+        <div class="summary-value mono" id="sbGross">3.500,00 €</div>
+        <div class="summary-meta" id="sbMeta">Grundgehalt · Wien</div>
+        <div class="summary-net mono" id="sbNet">Monatsnetto: –</div>
+      </div>
+    </aside>
+
+    <!-- Main Detail Pane -->
+    <div class="main-pane">
+      <header class="topbar">
+        <div class="topbar-title" id="topbarTitle">Übersicht (Brutto-Netto)</div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-sm" id="copyJsonBtn" title="Alle Eingaben und berechneten Ergebnisse der aktuellen Sektion als JSON in die Zwischenablage kopieren">
+            <span id="copyJsonLabel">Copy JSON</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-scroll" id="contentScroll">
+        <div class="content-container" id="sectionContainer">
+          <div class="loading-box">Berechnung wird geladen…</div>
+        </div>
+      </main>
+
+      <footer class="bottombar">
+        <span class="footer-icon" aria-hidden="true">✓</span>
+        <span>Stand: Österreichisches Steuer- &amp; SV-Recht 2026 (EStG § 33, § 67, ASVG). Alle Angaben sind Richtwerte – maßgeblich ist der jeweilige Kollektivvertrag.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

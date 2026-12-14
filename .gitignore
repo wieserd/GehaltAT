@@ -1,30 +1,10 @@
-# Swift Package Manager & Xcode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+*.egg-info/
+dist/
+build/
 .build/
-.swiftpm/
-DerivedData/
-*.xcodeproj/
-*.xcworkspace/
-xcuserdata/
-*.moved-aside
-*.hmap
-*.ipa
-*.dSYM
-*.dSYM.zip
-*.app/
-
-# macOS
 .DS_Store
-._*
-.AppleDouble
-.LSOverride
-Icon?
-
-# Editoren & IDEs
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# Generierte Ausgabedateien
-*.pdf

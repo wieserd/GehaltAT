@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-echo "Building GehaltATApp (Release)..."
+echo "Building GehaltATApp (Release WKWebView wrapper)..."
 swift build --disable-sandbox --build-system native -c release --product GehaltATApp
 
 BIN_PATH="$(swift build --disable-sandbox --build-system native -c release --show-bin-path)/GehaltATApp"
@@ -16,6 +16,11 @@ mkdir -p "$APP_BUNDLE/Contents/Resources"
 
 cp "$BIN_PATH" "$APP_BUNDLE/Contents/MacOS/GehaltATApp"
 chmod +x "$APP_BUNDLE/Contents/MacOS/GehaltATApp"
+
+# Bundle the Python package & offline Web UI into Contents/Resources/gehalt_at
+cp -R "$ROOT_DIR/gehalt_at" "$APP_BUNDLE/Contents/Resources/"
+find "$APP_BUNDLE/Contents/Resources/gehalt_at" -name '__pycache__' -type d -exec rm -rf {} +
+find "$APP_BUNDLE/Contents/Resources/gehalt_at" -name '*.pyc' -delete
 
 cat > "$APP_BUNDLE/Contents/Info.plist" << 'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -37,15 +42,20 @@ cat > "$APP_BUNDLE/Contents/Info.plist" << 'EOF'
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0.0</string>
+    <string>2.0.0</string>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>2</string>
     <key>LSMinimumSystemVersion</key>
     <string>15.0</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
 </dict>
 </plist>
 EOF

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gehalt-at"
+version = "2.0.0"
+description = "Österreichischer Gehalts-, Endabrechnungs- & Gehaltszettel-Rechner (2026) mit FastAPI Web-UI und macOS WKWebView-Wrapper"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "GPL-3.0-or-later"}
+authors = [
+    {name = "Daniel Wieser"}
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.35.0",
+    "pydantic>=2.10.0",
+    "reportlab>=4.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "httpx>=0.28.0",
+]
+
+[project.scripts]
+gehalt-at = "gehalt_at.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gehalt_at*"]
+
+[tool.setuptools.package-data]
+gehalt_at = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
